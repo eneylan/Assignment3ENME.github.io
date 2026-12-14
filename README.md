@@ -9,3 +9,8 @@ dijkstra-view.js: Code for the dijkstras visualization
 main.js: Loads the data and starts the tabs for each visulization
 mst-view.js: Code for showing prims vs kruskals
 shared.js: Code for drawing the us map and other elements shared between both the mst(minimum spanning tree) section and the Dijkstras part.
+
+https://openflights.org/data.php
+https://github.com/jpatokal/openflights/tree/master/data
+
+Specifically used airports.dat and routes.dat.
