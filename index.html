@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphtrav: How Algorithms Connect the Country</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="tooltip"></div>
+
+    <header class="hero">
+        <div class="container-xl">
+            <p class="eyebrow">CMSC471 &middot; Assignment 3</p>
+            <h1>How Algorithms Connect the Country</h1>
+            <p class="lead">
+                190 U.S. airports and the 2,239 routes flown between them. Watch three classic graph algorithms
+                work on the same real network.
+            </p>
+        </div>
+    </header>
+
+    <main class="container-xl">
+        <!-- Switch between the two questions the page answers. -->
+        <ul class="nav nav-pills view-tabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" data-view="mst" type="button">
+                    Connect every airport <span class="tab-sub">Prim vs Kruskal</span>
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-view="sp" type="button">
+                    Find the shortest trip <span class="tab-sub">Dijkstra</span>
+                </button>
+            </li>
+        </ul>
+
+        <!-- ================= View 1: minimum spanning tree ================= -->
+        <section id="view-mst" class="view">
+            <p class="question">
+                Which routes would you keep so every airport stays reachable, with the <b>fewest total miles</b>?
+                Both algorithms reach the same answer, in very different ways.
+            </p>
+
+            <div class="controls card-panel">
+                <button id="mst-play" class="btn btn-primary btn-sm" type="button">&#9654; Play</button>
+                <button id="mst-back" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Step back">&lsaquo;</button>
+                <button id="mst-fwd" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Step forward">&rsaquo;</button>
+                <input id="mst-slider" type="range" class="form-range" min="0" value="0">
+                <span id="mst-step" class="step-label"></span>
+                <label class="d-flex align-items-center gap-2">
+                    <span class="control-label">Speed</span>
+                    <select id="mst-speed" class="form-select form-select-sm">
+                        <option value="400">Slow</option>
+                        <option value="120" selected>Normal</option>
+                        <option value="30">Fast</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card-panel algo-card prim">
+                        <h2 class="algo-title">Prim&rsquo;s algorithm</h2>
+                        <p class="algo-rule">Add the <b>shortest route from the airports we are connected to</b>.</p>
+                        <div id="prim-map" class="map"></div>
+                        <div id="prim-stats" class="stats"></div>
+                        <p class="hint">Click any airport on this map to start Prim from there.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-panel algo-card kruskal">
+                        <h2 class="algo-title">Kruskal&rsquo;s algorithm</h2>
+                        <p class="algo-rule">Check every route from shortest to longest and <b>use the shortest one, unless it makes a loop</b>.</p>
+                        <div id="kruskal-map" class="map"></div>
+                        <div id="kruskal-stats" class="stats"></div>
+                        <div class="form-check form-switch hint">
+                            <input id="show-rejected" class="form-check-input" type="checkbox" role="switch" checked>
+                            <label class="form-check-label" for="show-rejected">
+                                Show skipped routes <span class="reject-key"></span>
+                                (red dashes: skipped this step because they would make a loop)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-panel mt-3">
+                <h3 class="chart-title">Total miles kept, step by step</h3>
+                <div id="order-chart"></div>
+                <p id="order-note" class="hint mb-0"></p>
+            </div>
+
+            <div class="card-panel mt-3">
+                <h3 class="chart-title">How much work each one did</h3>
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-8"><div id="work-chart"></div></div>
+                    <div class="col-lg-4"><div id="work-stats"></div></div>
+                </div>
+                <p id="work-note" class="hint mb-0"></p>
+            </div>
+        </section>
+
+        <!-- ================= View 2: shortest path ================= -->
+        <section id="view-sp" class="view" hidden>
+            <p class="question">
+                What is the shortest way to fly between two airports? Dijkstra&rsquo;s algorithm always explores
+                the <b>closest airport it hasn&rsquo;t finished yet</b>, so it spreads out in rings.
+            </p>
+
+            <div class="controls card-panel">
+                <label class="d-flex align-items-center gap-2">
+                    <span class="control-label">From</span>
+                    <select id="sp-from" class="form-select form-select-sm"></select>
+                </label>
+                <label class="d-flex align-items-center gap-2">
+                    <span class="control-label">To</span>
+                    <select id="sp-to" class="form-select form-select-sm"></select>
+                </label>
+                <div class="btn-group btn-group-sm" role="group" aria-label="What to minimise">
+                    <button id="sp-w-miles" class="btn btn-outline-primary active" type="button">Fewest miles</button>
+                    <button id="sp-w-hops" class="btn btn-outline-primary" type="button">Fewest flights</button>
+                </div>
+            </div>
+            <div class="controls card-panel">
+                <button id="sp-play" class="btn btn-primary btn-sm" type="button">&#9654; Play</button>
+                <button id="sp-back" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Step back">&lsaquo;</button>
+                <button id="sp-fwd" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Step forward">&rsaquo;</button>
+                <input id="sp-slider" type="range" class="form-range" min="0" value="0">
+                <span id="sp-step" class="step-label"></span>
+                <label class="d-flex align-items-center gap-2">
+                    <span class="control-label">Speed</span>
+                    <select id="sp-speed" class="form-select form-select-sm">
+                        <option value="600">Slow</option>
+                        <option value="200" selected>Normal</option>
+                        <option value="50">Fast</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-8">
+                    <div class="card-panel">
+                        <div id="sp-legend" class="mini-legend"></div>
+                        <div id="sp-map" class="map"></div>
+                        <p class="hint mb-0">Click an airport to make it the destination; Shift-click to make it the start.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card-panel h-100">
+                        <h3 class="chart-title">Now exploring</h3>
+                        <p id="sp-current" class="current"></p>
+                        <h3 class="chart-title mt-3">Waiting in line (closest first)</h3>
+                        <table id="sp-queue" class="queue-table"></table>
+                        <h3 class="chart-title mt-3">Result</h3>
+                        <div id="sp-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="notes">
+            <p>
+                Data: <a href="https://openflights.org/data.php">OpenFlights</a> airport and route databases
+                (routes as of June 2014; airports under the Open Database License). We kept U.S. airports that share
+                routes with at least four other U.S. airports, merged routes flown in both directions into one, and kept
+                the largest connected network. Route length is the great-circle distance in miles.
+                State outlines: <a href="https://github.com/topojson/us-atlas">us-atlas</a>. Alaska and Hawaii are
+                drawn as insets, so routes to them are drawn as straight lines between the insets.
+            </p>
+        </footer>
+    </main>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="js/algorithms.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/mst-view.js"></script>
+    <script src="js/dijkstra-view.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

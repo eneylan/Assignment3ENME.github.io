@@ -1,0 +1,555 @@
+/* ---------- Page ---------- */
+
+:root {
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --card: #ffffff;
+    --page: #f3f5f9;
+    --accent: #2563eb;
+    --prim: #2563eb;
+    --kruskal: #d97706;
+    --reject: #dc2626;
+    --path: #be185d;
+    --radius: 14px;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+a {
+    color: var(--accent);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* Header band */
+.hero {
+    background: linear-gradient(135deg, #111827 0%, #1e3a8a 60%, #2563eb 100%);
+    color: #fff;
+    padding: 2.25rem 0 2rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+}
+
+.hero .lead {
+    max-width: 46rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 0.4rem;
+}
+
+/* Tabs */
+.view-tabs {
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.view-tabs .nav-link {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+}
+
+.view-tabs .nav-link.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+.tab-sub {
+    font-weight: 400;
+    opacity: 0.7;
+    margin-left: 0.25rem;
+}
+
+.question {
+    font-size: 1.1rem;
+    max-width: 52rem;
+    margin-bottom: 0.9rem;
+}
+
+/* Cards */
+.card-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.05);
+    padding: 1rem 1.25rem;
+}
+
+.chart-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0.4rem 0 0;
+}
+
+.notes {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 1.5rem 0 2.5rem;
+    max-width: 62rem;
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.65rem 1rem;
+}
+
+.controls input[type="range"] {
+    flex: 1;
+    min-width: 160px;
+}
+
+.controls select {
+    width: auto;
+}
+
+.control-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.step-label {
+    min-width: 7.5em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* ---------- Algorithm cards (MST view) ---------- */
+
+.algo-card {
+    border-top: 5px solid var(--prim);
+}
+
+.algo-card.kruskal {
+    border-top-color: var(--kruskal);
+}
+
+.algo-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.algo-rule {
+    font-size: 0.92rem;
+    color: #374151;
+    margin-bottom: 0.4rem;
+    min-height: 2.6em;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.6rem;
+}
+
+.stat-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.delta {
+    color: var(--reject);
+    font-size: 0.8rem;
+}
+
+.reject-key {
+    display: inline-block;
+    width: 18px;
+    border-top: 2px dashed var(--reject);
+    vertical-align: middle;
+}
+
+/* ---------- Maps ---------- */
+
+.map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.state {
+    fill: #f1f5f9;
+    stroke: #fff;
+    stroke-width: 1px;
+}
+
+.route {
+    stroke: #94a3b8;
+    stroke-opacity: 0.12;
+    stroke-width: 0.6px;
+}
+
+.airport {
+    fill: #94a3b8;
+    stroke: #fff;
+    stroke-width: 0.8px;
+}
+
+.airport-label {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 3px;
+    pointer-events: none;
+}
+
+/* Prim / Kruskal */
+#prim-map .route.kept {
+    stroke: var(--prim);
+    stroke-opacity: 0.9;
+    stroke-width: 1.6px;
+}
+
+#kruskal-map .route.kept {
+    stroke: var(--kruskal);
+    stroke-opacity: 0.9;
+    stroke-width: 1.6px;
+}
+
+#prim-map .airport.joined {
+    fill: var(--prim);
+}
+
+#kruskal-map .airport.joined {
+    fill: var(--kruskal);
+}
+
+.route.newest {
+    stroke: #111827 !important;
+    stroke-opacity: 1 !important;
+    stroke-width: 3.5px !important;
+}
+
+/* Kept lighter than the kept routes so the tree stays the main thing on the map. */
+.route.rejected {
+    stroke: var(--reject);
+    stroke-opacity: 0.45;
+    stroke-width: 1px;
+    stroke-dasharray: 4 3;
+}
+
+/* "Show skipped routes" switched off: skipped routes look like any other route. */
+.hide-rejected .route.rejected {
+    stroke: #94a3b8;
+    stroke-opacity: 0.12;
+    stroke-width: 0.6px;
+    stroke-dasharray: none;
+}
+
+.airport.start {
+    fill: #111827 !important;
+    r: 6;
+}
+
+/* Dijkstra */
+#sp-map .route.tree {
+    stroke: #60a5fa;
+    stroke-opacity: 0.55;
+    stroke-width: 1.2px;
+}
+
+#sp-map .route.checked {
+    stroke: #f59e0b;
+    stroke-opacity: 1;
+    stroke-width: 2px;
+}
+
+#sp-map .route.path {
+    stroke: var(--path);
+    stroke-opacity: 1;
+    stroke-width: 4px;
+}
+
+#sp-map .airport.waiting {
+    fill: #fff;
+    stroke: #f59e0b;
+    stroke-width: 2px;
+}
+
+#sp-map .airport.now {
+    fill: #f59e0b !important;
+    stroke: #111827;
+    stroke-width: 2px;
+}
+
+#sp-map .airport.endpoint {
+    stroke: #111827;
+    stroke-width: 2px;
+}
+
+/* ---------- Order chart ---------- */
+
+.work-table {
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+.work-table th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.work-table td,
+.work-table th {
+    padding: 3px 4px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.work-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 5px;
+}
+
+#work-chart svg,
+#order-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.order-line {
+    fill: none;
+    stroke-width: 1.6px;
+    stroke-linejoin: round;
+}
+
+.end-label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.step-marker {
+    stroke: #111827;
+    stroke-width: 1px;
+    stroke-dasharray: 3 3;
+}
+
+.marker-dot {
+    stroke: #fff;
+    stroke-width: 1.5px;
+}
+
+.chart-overlay {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.axis text {
+    font-size: 11px;
+    fill: var(--muted);
+}
+
+.axis path,
+.axis line {
+    stroke: #c4c9d2;
+}
+
+.axis-title {
+    font-size: 11px;
+    fill: var(--muted);
+}
+
+.grid line {
+    stroke: #eef0f4;
+}
+
+/* ---------- Dijkstra side panel ---------- */
+
+.mini-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 12px;
+    color: #4b5563;
+    margin-bottom: 0.4rem;
+}
+
+.mini-legend .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: -2px;
+}
+
+.swatch.grad {
+    background: linear-gradient(90deg, #08306b, #9ecae1);
+}
+
+.swatch.ring {
+    background: #fff;
+    border: 2px solid #f59e0b;
+}
+
+.swatch.now {
+    background: #f59e0b;
+    border: 2px solid #111827;
+}
+
+.swatch.line-checked,
+.swatch.line-path {
+    border-radius: 0 !important;
+    height: 0 !important;
+    width: 18px !important;
+    vertical-align: middle !important;
+}
+
+.swatch.line-checked {
+    border-top: 2px solid #f59e0b;
+}
+
+.swatch.line-path {
+    border-top: 4px solid var(--path);
+}
+
+.current {
+    font-size: 0.92rem;
+    margin-bottom: 0;
+}
+
+.queue-table {
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+.queue-table td {
+    padding: 2px 4px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.queue-table td:first-child {
+    width: 3.5em;
+    white-space: nowrap;
+    color: #f59e0b;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.queue-table tr.next td {
+    font-weight: 600;
+}
+
+.queue-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.result-total {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--path);
+    margin-bottom: 0.3rem;
+}
+
+.work-line {
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+}
+
+.legs {
+    font-size: 0.88rem;
+    padding-left: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Tooltip ---------- */
+
+#tooltip {
+    position: absolute;
+    display: none;
+    max-width: 240px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.14);
+    pointer-events: none;
+    font-size: 13px;
+    z-index: 10;
+}
+
+#tooltip .tt-title {
+    font-weight: 700;
+}
+
+#tooltip .tt-value {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+#tooltip .tt-hint {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+#tooltip .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 5px;
+}
